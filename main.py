@@ -43,6 +43,8 @@ def get_ffmpeg():
     if exe or os.name != "nt":
         return exe
     paths = [Path(r"C:\ffmpeg\bin\ffmpeg.exe")]
+    if os.getenv("APPDATA"):
+        paths.append(Path(os.environ["APPDATA"]) / "misterdownloadmanager/tools/ffmpeg/9.1.20261207/ffmpeg.exe")
     for key in ("ProgramFiles", "ProgramFiles(x86)"):
         if os.getenv(key):
             paths.append(Path(os.environ[key]) / "ffmpeg/bin/ffmpeg.exe")

@@ -1,24 +1,24 @@
 # ABODY YouTube Downloader
 
-تطبيق سطح مكتب بلغة Python وواجهة Tkinter لتنزيل فيديو من YouTube أو حفظ الصوت وحده. يعرض البرنامج الصيغ المتاحة لكل رابط ويتيح لك اختيار مجلد الحفظ ومتابعة التقدم.
+A Python desktop app with a Tkinter interface for downloading YouTube videos or saving audio tracks. Paste a video URL to see the available formats, choose a destination folder, and track download progress.
 
-## أي صيغة أختار؟
+## Choosing a format
 
-| الخيار في الواجهة | النتيجة | يحتاج FFmpeg؟ |
+| Option | Saved file | Requires FFmpeg? |
 | --- | --- | --- |
-| Video + Audio | ملف MP4 يحتوي على الفيديو والصوت معًا | لا |
-| Merge with audio | فيديو MP4 يُدمج مع المسار الصوتي الأعلى في معدل البت المتاح | نعم |
-| Audio | مسار صوتي بصيغته الأصلية مثل M4A أو WebM | لا |
+| Video + Audio | An MP4 file that already includes audio | No |
+| Merge with audio | An MP4 video combined with the highest-bitrate audio track available | Yes |
+| Audio | An audio track in its original format, such as M4A or WebM | No |
 
-يعرض البرنامج حتى ثلاثة خيارات صوتية مرتبة حسب معدل البت. تختلف الدقات المتاحة حسب الفيديو. في خيار الدمج، الحجم المعروض يخص الفيديو وحده، ويشمل الملف النهائي الصوت أيضًا.
+Available resolutions vary by video. The app lists up to three audio tracks, ordered by bitrate. For **Merge with audio**, the displayed size covers only the video track. The final file also includes audio.
 
-## التشغيل على Windows
+## Getting started on Windows
 
-ثبّت [Python](https://www.python.org/downloads/) مع دعم Tcl/Tk وpip. جُرّبت الواجهة محليًا باستخدام Python 3.12.
+Install [Python](https://www.python.org/downloads/) with Tcl/Tk and pip. The interface was tested locally with Python 3.12.
 
-1. من زر **Code** اختر **Download ZIP** وفك الضغط.
-2. افتح PowerShell داخل المجلد الذي يحتوي على `main.py`.
-3. نفّذ الأوامر التالية لإنشاء بيئة مستقلة وتثبيت المكتبة وتشغيل التطبيق.
+1. Select **Code → Download ZIP** on GitHub and extract the archive.
+2. Open PowerShell in the folder containing `main.py`.
+3. Run these commands to create a virtual environment, install the dependencies, and launch the app.
 
 ```powershell
 py -3 -m venv .venv
@@ -26,42 +26,44 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-في المرات التالية يكفي الأمر الأخير. إذا لم يتعرف النظام على `py`، استخدم `python -m venv .venv` في الخطوة الأولى.
+To launch the app again, run only the last command from the project folder. If Windows doesn't recognize `py`, use `python -m venv .venv` for the first command.
 
-### تفعيل دمج الصوت والفيديو
+### Optional setup for merging video and audio
 
-نزّل [FFmpeg](https://ffmpeg.org/download.html) وأضف المجلد الذي يحتوي على `ffmpeg.exe` إلى `PATH`، أو ضع الملف في `C:\ffmpeg\bin\ffmpeg.exe`. عند استخدام `PATH` افتح نافذة PowerShell جديدة وتحقق بالأمر التالي ثم أعد تشغيل التطبيق.
+Download [FFmpeg](https://ffmpeg.org/download.html) and add the folder containing `ffmpeg.exe` to your `PATH`. You can also place the executable at `C:\ffmpeg\bin\ffmpeg.exe`.
+
+If you updated `PATH`, open a new PowerShell window and verify the installation before restarting the app.
 
 ```powershell
 ffmpeg -version
 ```
 
-## الاستخدام
+## How to use the app
 
-1. الصق رابط الفيديو الكامل، ثم اضغط **CHECK FORMATS**.
-2. تأكد من عنوان الفيديو الظاهر، ثم اختر مجلد الحفظ عبر **Browse**.
-3. اختر الصيغة من **Available Formats** واضغط **START DOWNLOAD**.
-4. انتظر رسالة اكتمال الحفظ التي تعرض مسار الملف. عند تكرار الاسم يضيف البرنامج رقمًا مثل `Video (1).mp4` لحماية النسخة السابقة.
+1. Paste the full YouTube video URL and click **CHECK FORMATS**.
+2. Confirm the video title, then click **Browse** to choose a destination folder.
+3. Select an option under **Available Formats** and click **START DOWNLOAD**.
+4. Wait for the confirmation message showing the saved file path. If the filename already exists, the app adds a number, as in `Video (1).mp4`, to preserve the existing file.
 
-عند تغيير الرابط تُمسح الخيارات السابقة تلقائيًا. اضغط **CHECK FORMATS** مجددًا لعرض صيغ الفيديو الجديد.
+Changing the URL clears the previous format list. Click **CHECK FORMATS** again to load the new video's options.
 
-## حل المشاكل الشائعة
+## Troubleshooting
 
-| المشكلة | ما يمكنك فعله |
+| Problem | What to try |
 | --- | --- |
-| لا تظهر نافذة البرنامج | شغّل `py -3 -m tkinter` للتأكد من توفر Tkinter. إذا لم تفتح نافذة الاختبار، أضف Tcl/Tk من مثبّت Python. |
-| تعذّر العثور على FFmpeg | راجع إعداد المسار أو اختر **Video + Audio** إن توفر. |
-| تعذّر جلب الصيغ | تحقّق من الاتصال والرابط وإمكانية مشاهدة الفيديو. إذا استمرت المشكلة، جرّب تحديث المكتبة بالأمر أدناه. |
-| تعذّر حفظ الملف | اختر مجلدًا قابلًا للكتابة بمسار قصير ومساحة كافية للملفات المؤقتة والنتيجة النهائية. |
+| The app window doesn't open | Run `py -3 -m tkinter`. If no test window opens, use the Python installer to add Tcl/Tk. |
+| FFmpeg can't be found | Check the executable path or select **Video + Audio** if available. |
+| Formats won't load | Check your connection, verify the URL, and confirm that you can watch the video. If the issue persists, try updating pytubefix with the command below. |
+| The file can't be saved | Choose a writable folder with a short path and enough free space for both temporary files and the final download. |
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install --upgrade pytubefix
 ```
 
-## نطاق الاختبار
+## Testing
 
-شملت الاختبارات المحلية واجهة Tkinter، وإعادة ضبط الصيغ عند تغيير الرابط، وحماية الملفات المتكررة، ودمج مسارين مولّدين محليًا عبر FFmpeg، وتنظيف الملفات المؤقتة عند فشل الدمج. لم يُختبر التنزيل المباشر من YouTube ضمن هذه المراجعة.
+Local tests covered the Tkinter interface, clearing formats when the URL changes, preserving existing files, merging locally generated video and audio tracks with FFmpeg, and cleaning up temporary files after a failed merge. Direct downloads from YouTube were not tested in this review.
 
-استخدم التطبيق مع المحتوى الذي تملك حق تنزيله.
+Only download content you have permission to save.
 
-**تطوير ABDALLAH ALOBAIDY**
+**Developed by ABDALLAH ALOBAIDY**
